@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #f7f5ef;
+  --color-navy: #172b4d;
+  --color-cobalt: #315fcb;
+  --color-orange: #d88a48;
+  --color-rust: #9a5520; /* darker orange for small text (contrast) */
+  --color-ink: #39465a;
+  --color-line: #e5e1d7;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-serif text-navy; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 3px; }
+  button, summary { cursor: pointer; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-bold transition-colors disabled:opacity-60; }
+  .btn-primary { @apply bg-navy text-white hover:bg-cobalt; }
+  .btn-accent { @apply bg-orange text-navy hover:bg-[#e79d5f]; }
+  .btn-outline { @apply border border-navy/30 text-navy hover:border-navy hover:bg-white; }
+  .eyebrow { @apply mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-rust; }
+  .h2 { @apply text-3xl leading-tight font-semibold sm:text-4xl; }
+  .card { @apply rounded-xl border border-line bg-white; }
+  .field { @apply mt-1.5 w-full rounded-md border border-[#bcb6a8] bg-white px-3.5 py-3 text-base text-navy; }
+  .field[aria-invalid='true'] { @apply border-red-700; }
+  .label { @apply block text-sm font-bold text-navy; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
